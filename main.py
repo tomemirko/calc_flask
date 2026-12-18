@@ -2,8 +2,6 @@ from calcolatrice import Calcolatrice
 
 calcolatrice = Calcolatrice()
 
-
-
 while True:
     
     try:

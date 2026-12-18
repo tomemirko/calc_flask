@@ -23,5 +23,22 @@
     {% if risultato is not none %}
         <h2>Risultato: {{ risultato }}</h2>
     {% endif %}
+
+    <section>
+        <h2>Storico delle operazioni</h2>
+        {% if storico %}
+            <ul>
+                {% for operazione_storico in storico %}
+                    <li>{{ operazione_storico }}</li>
+                {% endfor %}
+            </ul>
+            <form action="{{ url_for('cancella_storico') }}" method="post"
+                  onsubmit="return confirm('Vuoi eliminare tutto lo storico?');">
+                <button type="submit">Elimina storico</button>
+            </form>
+        {% else %}
+            <p>Lo storico è vuoto.</p>
+        {% endif %}
+    </section>
 </body>
 </html>

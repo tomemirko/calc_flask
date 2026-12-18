@@ -15,6 +15,10 @@ class Calcolatrice:
         with open(self.storico, "a") as file:
             file.write(operazione)
 
+    def cancella_storico(self):
+        with open(self.storico, "w") as file:
+            file.truncate()
+
     def somma(self, a, b):
         risultato = a + b
         print(f"\nLa somma é: {risultato}")

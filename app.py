@@ -11,7 +11,11 @@ calcolatrice = Calcolatrice()
 @app.route("/")
 def input_form():
     risultato = session.pop("risultato", None)
-    return render_template("template.html", risultato=risultato)
+    return render_template(
+        "template.html",
+        risultato=risultato,
+        storico=calcolatrice.leggi_storico(),
+    )
 
 
 @app.route("/index", methods=["POST"])
@@ -33,14 +37,22 @@ def index():
         return render_template(
             "template.html",
             risultato="Inserisci dati validi.",
+            storico=calcolatrice.leggi_storico(),
         )
     except ZeroDivisionError:
         return render_template(
             "template.html",
             risultato="Impossibile dividere per zero.",
+            storico=calcolatrice.leggi_storico(),
         )
 
     session["risultato"] = risultato
+    return redirect(url_for("input_form"))
+
+
+@app.route("/cancella-storico", methods=["POST"])
+def cancella_storico():
+    calcolatrice.cancella_storico()
     return redirect(url_for("input_form"))
 
 
