@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcolatrice</title>
+</head>
+<body>
+    <h1>Calcolatrice</h1>
+    <form action="/index" method="post">
+        <input name="a" type="number" step="any" required>
+        <select name="operazione">
+            <option value="somma">Somma</option>
+            <option value="sottrazione">Sottrazione</option>
+            <option value="moltiplicazione">Moltiplicazione</option>
+            <option value="divisione">Divisione</option>
+            <option value="resto">Resto</option>
+        </select>
+        <input name="b" type="number" step="any" required>
+        <button>Calcola</button>
+    </form>
+
+    {% if risultato is not none %}
+        <h2>Risultato: {{ risultato }}</h2>
+    {% endif %}
+</body>
+</html>
